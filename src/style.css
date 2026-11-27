@@ -213,6 +213,7 @@ section { scroll-margin-top: calc(var(--alto-barra) + 12px); }
 .boton-vidrio { background: rgba(255, 255, 255, .14); color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .6); backdrop-filter: blur(6px); }
 .ventajas { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 22px 0 0; padding: 0; font-size: 16px; font-weight: 600; color: #dfe6ea; }
 .ventajas li::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--marca-viva); vertical-align: middle; }
+.portada-acciones { display: none; }
 .cap-lado { max-width: 700px; }
 .cap-der { left: auto; text-align: right; }
 .cap-der .cap-texto { margin-left: auto; }
@@ -621,6 +622,16 @@ button.mapa-ruta-paso { cursor: pointer; text-decoration: underline; text-underl
   .hero::before { width: 90vw; left: -40vw; bottom: -60vw; }
   .cap-der { text-align: left; left: var(--gutter); }
   .cap-der .cap-texto { margin-left: 0; }
+  /* Portada en celular: sólo el título y la leyenda, justificados; sin el sello de
+     materiales. Los botones y las ventajas pasan a .portada-acciones, bajo el video. */
+  .portada-video { min-height: 88svh; padding-bottom: 9vh; }
+  .portada-video .sello, .portada-video .cap-botones, .portada-video .ventajas { display: none; }
+  .portada-video .cap-inicio h1 { font-size: 15.4vw; text-align: justify; text-align-last: justify; }
+  .portada-video .cap-texto { max-width: none; text-align: justify; hyphens: none; }
+  .portada-acciones { display: grid; gap: 18px; padding: 26px var(--gutter) 30px; background: var(--negro); color: #fff; }
+  .portada-acciones .cap-botones { display: grid; gap: 10px; margin: 0; }
+  .portada-acciones .boton { justify-content: center; padding-inline: 10px; }
+  .portada-acciones .ventajas { display: flex; justify-content: center; gap: 6px 16px; margin: 0; font-size: 14px; }
   .materiales-rejilla, .noticias-rejilla, .noticias-lista, .mosaico-tarjetas, .obras-rejilla, .valores, .linea-tiempo, .descargas { grid-template-columns: 1fr; }
   .noticias-rejilla { gap: 26px; }
   .obra:first-child { grid-column: auto; }
