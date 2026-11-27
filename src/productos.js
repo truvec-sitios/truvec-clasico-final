@@ -6,7 +6,6 @@ import { $, icono } from './comun.js';
 import { CATEGORIAS, PRODUCTOS } from './datos.js';
 import { entradas } from './pagina.js';
 
-$('[data-submenu]').innerHTML = CATEGORIAS.map((c) => `<li><a href="#${c.id}">${c.nombre}</a></li>`).join('');
 $('[data-categorias]').innerHTML = CATEGORIAS.map((c) => `
   <article class="categoria" id="${c.id}">
     <h2 class="categoria-titulo">${icono(c.icono)}${c.nombre}</h2>

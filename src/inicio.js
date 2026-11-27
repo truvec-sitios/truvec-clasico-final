@@ -30,6 +30,36 @@ const videoPortada = $('#portada video');
 if (quieto) videoPortada.removeAttribute('autoplay');
 else new IntersectionObserver(([e]) => (e.isIntersecting ? videoPortada.play().catch(() => {}) : videoPortada.pause())).observe(videoPortada);
 
+// Título y leyenda (pedido de Henry, «medio»): se ven en el centro al abrir la
+// página y, SEGUNDOS_TITULO después de que arranca el video, se desvanecen y queda
+// sólo el video. Vuelven únicamente si el video ya dio una vuelta completa y la
+// persona bajó por la página y regresó arriba; entonces se ven y se desvanecen
+// otra vez. Con «movimiento reducido» el título queda fijo.
+const portada = $('#portada');
+const SEGUNDOS_TITULO = 3.5;
+let vueltaCompleta = false;   // el video llegó al final (el bucle volvió a 0)
+let bajo = false;             // la persona bajó más allá de la portada
+let espera;
+const ocultarTitulo = () => { clearTimeout(espera); espera = setTimeout(() => portada.classList.add('sin-titulo'), SEGUNDOS_TITULO * 1000); };
+if (!quieto) {
+  // El video puede haber arrancado antes de que corra este código.
+  if (!videoPortada.paused) ocultarTitulo();
+  else videoPortada.addEventListener('playing', ocultarTitulo, { once: true });
+  let anterior = 0;
+  videoPortada.addEventListener('timeupdate', () => {
+    if (videoPortada.currentTime < anterior - 1) vueltaCompleta = true;
+    anterior = videoPortada.currentTime;
+  });
+  addEventListener('scroll', () => {
+    if (scrollY > innerHeight * 0.6) bajo = true;
+    if (scrollY < 10 && bajo && vueltaCompleta && portada.classList.contains('sin-titulo')) {
+      vueltaCompleta = bajo = false;
+      portada.classList.remove('sin-titulo');
+      ocultarTitulo();
+    }
+  }, { passive: true });
+}
+
 // ---------------------------------------------------------------------------
 // 1b. LÁMINAS EN VIDEO — medio.mp4 se reproduce al verse y el menú marca el
 // material y el color que aparecen (data-desde y data-hasta, en segundos).

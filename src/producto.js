@@ -17,11 +17,8 @@ document.title = `${p.nombre} · Truvec`;
 // Color oscuro de la categoría para títulos, rayas e íconos (se lee sobre blanco)
 const OSCUROS = { pvc: '#c8431b', pc: '#1d7fa6', pp: '#a8680c' };
 $('[data-ficha]').style.setProperty('--c-osc', OSCUROS[p.categoria]);
-if (p.foto) $('[data-hero]').style.setProperty('--foto', `url(${ruta(p.foto)})`);
 $('[data-nombre-hero]').textContent = categoria.nombre;
 $('[data-nombre]').innerHTML = p.nombre + (p.ejemplo ? ' <em class="etiqueta-ejemplo">Ejemplo</em>' : '');
-$('[data-migas]').innerHTML = `<li><a href="index.html">Inicio</a></li><li><a href="productos.html">Productos</a></li><li><a href="productos.html#${categoria.id}">${categoria.nombre}</a></li><li aria-current="page">${p.nombre}</li>`;
-$('[data-submenu]').innerHTML = CATEGORIAS.map((c) => `<li><a href="productos.html#${c.id}"${c === categoria ? ' class="actual"' : ''}>${c.nombre}</a></li>`).join('');
 $('[data-foto]').innerHTML = foto(p.foto, p.nombre);
 $('[data-usos]').innerHTML = p.usos.map(([ico, texto]) => `<div class="uso">${icono(ico)}${texto}</div>`).join('');
 $('[data-descripcion]').innerHTML = p.descripcion.map((d) => `<li>${d}</li>`).join('');

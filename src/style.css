@@ -128,28 +128,39 @@ section { scroll-margin-top: calc(var(--alto-barra) + 12px); }
 .desplegable.abierto > button .ico { transform: rotate(180deg); }
 .menu-boton { display: none; }
 
-/* 5. DESPLEGABLES: panel blanco a todo el ancho bajo la barra ------------------ */
+/* 5. DESPLEGABLES (pedidos de Henry, «mejora» y «menublanco»): tarjeta blanca del
+   ancho de todo el menú, con borde, filete terracota arriba y un arco terracota en
+   la esquina. A la izquierda el nombre de la sección; a la derecha, los enlaces en
+   columnas. Sin fotos. --------------------------------------------------------- */
+.menu { position: relative; }
 .panel {
-  position: absolute; left: 0; right: 0; top: 100%;
-  display: none; align-items: center; justify-content: center; gap: clamp(28px, 4vw, 56px);
-  padding: 30px var(--gutter); background: #fff; color: var(--tinta); box-shadow: 0 30px 50px -30px rgba(0, 0, 0, .45);
+  position: absolute; left: 0; right: 0; top: calc(100% + 14px);
+  display: none; grid-template-columns: minmax(170px, 220px) 1fr; gap: 28px; padding: 26px 120px 26px 28px;
+  border: 1px solid #ead8cf; border-top: 4px solid var(--marca); border-radius: 0 0 16px 16px;
+  /* Arco terracota en la esquina de abajo a la derecha, dibujado en el fondo */
+  background: radial-gradient(circle at calc(100% + 30px) calc(100% + 44px), transparent 70px, var(--marca) 71px, var(--marca) 92px, transparent 93px), #fff;
+  color: var(--tinta); box-shadow: 0 24px 50px -18px rgba(0, 0, 0, .45);
 }
-.desplegable.abierto .panel { display: flex; }
-/* Puente invisible sobre el panel: cubre la franja de barra entre el botón y
-   el panel, para que el mouse no «salga» del menú al bajar hacia los enlaces. */
-.panel::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 24px; }
-/* Foto recortada en círculo con una «pestaña» a la derecha (como la referencia) */
-.panel-foto, .foto-pestana { position: relative; margin: 0; }
-.panel-foto { width: 190px; aspect-ratio: 1; isolation: isolate; }
-.panel-foto img, .foto-pestana img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
-.panel-foto::after, .foto-pestana::after { content: ""; position: absolute; top: 12%; right: -4%; width: 18%; height: 88%; border-radius: 999px; background: var(--marca); z-index: -1; }
-.panel-lista { list-style: none; margin: 0; padding: 0 clamp(28px, 4vw, 56px) 0 0; display: grid; gap: 4px; border-right: 1px solid var(--tinta); }
-.panel-lista a { display: block; padding: 8px 0; text-decoration: none; font-size: 17px; }
-.panel-lista a:hover { color: var(--marca); }
-.panel-todos { font-weight: 800; color: var(--marca); }
-.panel-destacado { display: grid; align-items: center; width: 260px; height: 86px; padding: 0 22px; text-decoration: none; color: #fff; border-left: 6px solid var(--marca);
-  background: linear-gradient(90deg, rgba(0, 0, 0, .85) 40%, rgba(0, 0, 0, .3)), var(--foto) center / cover; }
-.panel-destacado span { font: 800 22px/1.05 var(--titulos); text-transform: uppercase; }
+.desplegable.abierto .panel { display: grid; }
+/* Puente invisible sobre el panel: cubre el espacio entre el botón y el panel,
+   para que el mouse no «salga» del menú al bajar hacia los enlaces. */
+.panel::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 22px; }
+.panel-titulo { padding-right: 24px; border-right: 1px solid #ead8cf; }
+.panel-titulo p { margin: 0; font: 800 26px/1.1 var(--titulos); text-transform: uppercase; color: var(--marca); }
+.panel-titulo span { display: block; margin-top: 10px; font-size: 15px; line-height: 1.45; color: var(--suave); }
+.panel-lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 4px 18px; align-content: start; }
+.panel-lista a { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 12px 14px; border-radius: 10px; text-decoration: none; white-space: nowrap;
+  font: 600 18px/1.2 "Manrope", sans-serif; color: var(--tinta); transition: background .15s, color .15s; }
+.panel-lista a::after { content: "›"; font-size: 22px; line-height: 1; color: var(--marca); opacity: 0; translate: -6px 0; transition: opacity .15s, translate .15s; }
+.panel-lista a:hover { background: #fbeee8; color: var(--marca); }
+.panel-lista a:hover::after { opacity: 1; translate: 0 0; }
+.panel-lista li:has(.panel-todos) { grid-column: 1 / -1; margin-top: 6px; border-top: 1px solid var(--linea); }
+.panel-lista .panel-todos { display: inline-flex; font-weight: 800; color: var(--marca); }
+
+/* Foto recortada en círculo con una «pestaña» a la derecha (Inicio y Nosotros) */
+.foto-pestana { position: relative; margin: 0; }
+.foto-pestana img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.foto-pestana::after { content: ""; position: absolute; top: 12%; right: -4%; width: 18%; height: 88%; border-radius: 999px; background: var(--marca); z-index: -1; }
 
 /* 6. PIE Y MARCAS ALIADAS --------------------------------------------------- */
 .aliadas { padding: 34px var(--gutter); background: #fff; border-top: 1px solid var(--linea); text-align: center; }
@@ -207,9 +218,16 @@ section { scroll-margin-top: calc(var(--alto-barra) + 12px); }
 .portada-video { display: flex; align-items: flex-end; height: auto; min-height: 100vh; min-height: 100svh; padding: calc(var(--alto-barra) + 56px) var(--gutter) 10vh; }
 .portada-video .cap { position: relative; left: auto; right: auto; bottom: auto; }
 .portada-video .cap-inicio h1 { font-size: clamp(52px, min(10vw, 15vh), 168px); }
+/* Título y leyenda en el centro al abrir la página; después se desvanecen (con un
+   leve desenfoque) junto con el velo oscuro y queda sólo el video. */
+.portada-video { align-items: center; justify-content: center; padding-bottom: 6vh; }
+.portada-video .cap-inicio { max-width: 1100px; margin-inline: auto; text-align: center; }
+.portada-video .cap-texto { max-width: 720px; margin-inline: auto; }
+.portada-video .cap, .portada-video .velo { transition: opacity 1.6s ease, filter 1.6s ease, transform 1.6s ease; }
+.portada-video.sin-titulo .cap { opacity: 0; filter: blur(14px); transform: scale(1.04); pointer-events: none; }
+.portada-video.sin-titulo .velo { opacity: 0; }
 .velo { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(8, 11, 13, .85), rgba(8, 11, 13, .15) 50%, rgba(8, 11, 13, .4)), linear-gradient(90deg, rgba(8, 11, 13, .55), transparent 60%); }
 /* Arco terracota detrás del título (el arco rojo de la referencia) */
-.arco { position: absolute; left: -16vw; bottom: -38vw; width: 62vw; aspect-ratio: 1; border-radius: 50%; border: clamp(40px, 7vw, 110px) solid var(--marca); opacity: .9; pointer-events: none; }
 .cap { position: absolute; left: var(--gutter); right: var(--gutter); bottom: 12vh; }
 .cap-inicio h1 { font-size: clamp(64px, 10vw, 168px); line-height: .9; text-transform: uppercase; padding-bottom: .06em; }
 .cap-texto { margin: 14px 0 0; font-size: clamp(20px, 2vw, 30px); font-weight: 600; max-width: 620px; }
@@ -401,25 +419,20 @@ button.mapa-ruta-paso { cursor: pointer; text-decoration: underline; text-underl
 .mapa .maplibregl-ctrl-attrib { font-size: 12px; }
 
 /* 10. ENCABEZADO DE LAS PÁGINAS ------------------------------------------------
-   Foto a todo el ancho con velo, título en mayúsculas y el arco terracota.
-   Debajo, la fila de migas de pan y el submenú de la sección. */
-.hero { position: relative; display: flex; align-items: flex-end; min-height: clamp(380px, 58vh, 560px); padding: calc(var(--alto-barra) + 30px) var(--gutter) clamp(40px, 7vh, 70px); overflow: hidden; color: #fff;
-  background: linear-gradient(0deg, rgba(0, 0, 0, .7), rgba(0, 0, 0, .1) 60%), var(--foto) center / cover, var(--negro); }
-.hero::before { content: ""; position: absolute; left: -12vw; bottom: -30vw; width: 46vw; aspect-ratio: 1; border-radius: 50%; border: clamp(30px, 5vw, 80px) solid var(--marca); opacity: .92; }
-.hero-texto { position: relative; width: 100%; max-width: var(--ancho); margin: 0 auto; }
-.hero h1 { font-size: clamp(46px, 7vw, 110px); text-transform: uppercase; }
-.hero p { margin: 12px 0 0; font-size: clamp(19px, 1.6vw, 24px); font-weight: 600; max-width: 640px; }
-.hero-corto { min-height: clamp(300px, 40vh, 400px); }
+   Sin foto (pedidos de Henry, «quita»): fondo blanco con el arco terracota, el
+   título en mayúsculas con una raya terracota debajo y la bajada en gris. Un solo
+   borde terracota abajo lo separa de la página. Sin migas ni submenú. */
+.hero { position: relative; display: flex; align-items: flex-end; min-height: clamp(250px, 34vh, 320px); padding: calc(var(--alto-barra) + 30px) var(--gutter) clamp(34px, 5vh, 50px); overflow: hidden; color: var(--tinta); isolation: isolate;
+  background: #fff; border-bottom: 4px solid var(--marca); }
+.hero::before { content: ""; position: absolute; z-index: -1; left: -13vw; bottom: -16vw; width: 26vw; aspect-ratio: 1; border-radius: 50%; border: clamp(24px, 3.4vw, 56px) solid var(--marca); opacity: .92; }
+.hero-texto { position: relative; width: 100%; max-width: var(--ancho); margin: 0 auto; padding-left: clamp(0px, 14vw, 220px); }
+.hero h1 { font-size: clamp(34px, 4.2vw, 64px); text-transform: uppercase; color: var(--tinta); }
+.hero h1::after { content: ""; display: block; width: 72px; height: 5px; margin-top: 14px; border-radius: 3px; background: var(--marca); }
+.hero p { margin: 14px 0 0; font-size: clamp(17px, 1.3vw, 20px); font-weight: 500; line-height: 1.5; max-width: 620px; color: var(--suave); }
+.hero-corto { min-height: clamp(230px, 30vh, 290px); }
+.hero-verde { border-bottom-color: var(--verde); }
 .hero-verde::before { border-color: var(--verde); }
-.migas-fila { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 30px; padding: 22px max(var(--gutter), calc((100% - var(--ancho)) / 2)) 0; font-size: 14px; text-transform: uppercase; }
-.migas { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
-.migas li + li::before { content: "›"; margin-right: 6px; }
-.migas a { text-decoration: none; }
-.migas a:hover { color: var(--marca); }
-.submenu { display: flex; flex-wrap: wrap; gap: 4px 0; margin: 0; padding: 0; list-style: none; }
-.submenu li + li::before { content: "|"; margin: 0 10px; color: var(--suave); }
-.submenu a { text-decoration: none; }
-.submenu a:hover, .submenu a.actual { color: var(--marca); }
+.hero-verde h1::after { background: var(--verde); }
 
 /* 11. PRODUCTOS Y FICHA ------------------------------------------------------ */
 .categorias { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(40px, 6vh, 64px) clamp(30px, 5vw, 70px); }
@@ -617,11 +630,16 @@ button.mapa-ruta-paso { cursor: pointer; text-decoration: underline; text-underl
   .barra.abierta .menu { display: flex; }
   .menu > a, .desplegable > button { width: 100%; justify-content: space-between; padding: 18px 4px; border-radius: 0; font-size: 19px; border-bottom: 1px solid rgba(255, 255, 255, .14); }
   .menu .actual { box-shadow: inset 4px 0 0 var(--marca-viva); padding-left: 14px; }
-  .panel { position: static; padding: 6px 0 14px 16px; background: none; color: #fff; box-shadow: none; justify-content: flex-start; }
-  .panel-foto, .panel-destacado { display: none; }
-  .panel-lista { border: 0; padding: 0; }
-  .panel-lista a { padding: 10px 0; color: #d6dadd; }
-  .panel-todos { color: var(--marca-viva); }
+  .panel { position: static; translate: none; min-width: 0; padding: 6px 0 14px 16px; border: 0; border-radius: 0; background: none; color: #fff; box-shadow: none; }
+  .panel::before { display: none; }
+  .desplegable.abierto .panel { display: block; }
+  .panel-titulo { display: none; }
+  .panel-lista { grid-template-columns: 1fr; }
+  .panel-lista li:has(.panel-todos) { margin: 0; border: 0; }
+  .panel-lista a { padding: 10px 0; font-size: 17px; color: #d6dadd; }
+  .panel-lista a:hover { background: none; color: #fff; }
+  .panel-lista a::after { display: none; }
+  .panel-lista .panel-todos { margin-top: 0; border: 0; color: var(--marca-viva); }
   .barra .boton-cotizar { margin-left: auto; }
   .barra .boton-cotizar + .menu-boton { margin-left: 0; }
 }
@@ -648,8 +666,9 @@ button.mapa-ruta-paso { cursor: pointer; text-decoration: underline; text-underl
   .logo-pie img { height: 96px; }
   .video-boton span { display: none; }
   .video-boton { padding: 10px; }
-  .arco { width: 110vw; left: -40vw; bottom: -70vw; }
-  .hero::before { width: 90vw; left: -40vw; bottom: -60vw; }
+  .hero::before { width: 36vw; left: auto; right: -16vw; bottom: -24vw; border-width: 18px; }
+  .hero { padding-bottom: 64px; }
+  .hero-texto { padding-left: 0; }
   .cap-der { text-align: left; left: var(--gutter); }
   .cap-der .cap-texto { margin-left: 0; }
   /* Portada en celular: sólo el título y la leyenda, justificados; sin el sello de
@@ -657,9 +676,7 @@ button.mapa-ruta-paso { cursor: pointer; text-decoration: underline; text-underl
   /* la portada ocupa toda la pantalla: la franja de botones queda debajo y el botón
      flotante de WhatsApp no la tapa al abrir la página */
   .portada-video { min-height: 100svh; padding-bottom: 9vh; }
-  .portada-video .sello, .portada-video .cap-botones, .portada-video .ventajas { display: none; }
-  .portada-video .cap-inicio h1 { font-size: 15.4vw; text-align: justify; text-align-last: justify; }
-  .portada-video .cap-texto { max-width: none; text-align: justify; hyphens: none; }
+  .portada-video .cap-inicio h1 { font-size: 15.4vw; }
   .portada-acciones { display: grid; gap: 18px; padding: 26px var(--gutter) 30px; background: var(--negro); color: #fff; }
   .portada-acciones .cap-botones { display: grid; gap: 10px; margin: 0; }
   .portada-acciones .boton { justify-content: center; padding-inline: 10px; }
@@ -686,8 +703,6 @@ button.mapa-ruta-paso { cursor: pointer; text-decoration: underline; text-underl
   .mapa-lienzo { height: 480px; }
   .mapa-ficha { left: 10px; right: 10px; bottom: 10px; width: auto; max-height: 46%; padding: 14px 16px; }
   .opciones, .medidas { grid-template-columns: 1fr; }
-  .migas-fila { flex-direction: column; }
-  .panel-destacado { width: 100%; }
   .proposito blockquote { padding-left: 30px; }
   .relacionados-lista { grid-template-columns: repeat(2, 1fr); gap: 10px; }
 }

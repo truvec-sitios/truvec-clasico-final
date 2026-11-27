@@ -70,8 +70,9 @@ const enlaceProducto = (id) => `<a href="producto.html?id=${id}">${PRODUCTOS[id]
 
 // ---------------------------------------------------------------------------
 // 2. CABECERA
-// Logo, menú (con los accesos que antes iban en una franja arriba) y Cotizar. Los menús con ▾ abren un panel: foto recortada en círculo, enlaces y,
-// a la derecha, una tarjeta destacada.
+// Logo, menú (con los accesos que antes iban en una franja arriba) y Cotizar. Los
+// menús con ▾ abren un panel blanco del ancho del menú: nombre de la sección a la
+// izquierda y los enlaces en columnas.
 // ---------------------------------------------------------------------------
 const cabecera = () => `
 <header class="barra">
@@ -81,18 +82,18 @@ const cabecera = () => `
     <div class="desplegable" data-pagina="productos producto obras">
       <button type="button" aria-expanded="false">Productos${icono('i-abajo')}</button>
       <div class="panel">
-        <figure class="panel-foto"><img src="${ruta('img/mosaico/pvc-ondas.webp')}" alt="" loading="lazy"></figure>
+        <div class="panel-titulo"><p>Productos</p><span>Tejas y láminas para cada obra.</span></div>
         <ul class="panel-lista">
           ${CATEGORIAS.map((c) => `<li><a href="productos.html#${c.id}">${c.nombre}</a></li>`).join('')}
+          <li><a href="obras.html">Obras emblemáticas</a></li>
           <li><a href="productos.html" class="panel-todos">Ver todos los productos</a></li>
         </ul>
-        <a class="panel-destacado" href="obras.html" style="--foto: url(${ruta('img/obra2.webp')})"><span>Obras<br>emblemáticas</span></a>
       </div>
     </div>
     <div class="desplegable" data-pagina="sostenibilidad">
       <button type="button" aria-expanded="false">Sostenibilidad${icono('i-abajo')}</button>
       <div class="panel">
-        <figure class="panel-foto"><img src="${ruta('img/obra4.webp')}" alt="" loading="lazy"></figure>
+        <div class="panel-titulo"><p>Sostenibilidad</p><span>Cómo cuidamos a la gente y al ambiente.</span></div>
         <ul class="panel-lista">
           <li><a href="sostenibilidad.html#social">Responsabilidad social</a></li>
           <li><a href="sostenibilidad.html#certificaciones">Certificaciones</a></li>
@@ -105,7 +106,7 @@ const cabecera = () => `
     <div class="desplegable" data-pagina="reciclaje">
       <button type="button" aria-expanded="false">Reciclaje${icono('i-abajo')}</button>
       <div class="panel">
-        <figure class="panel-foto"><img src="${ruta('img/mosaico/pvc-colores.webp')}" alt="" loading="lazy"></figure>
+        <div class="panel-titulo"><p>Reciclaje</p><span>El PVC usado vuelve a la planta.</span></div>
         <ul class="panel-lista">
           <li><a href="reciclaje.html#programa">Programa Recicla tu teja</a></li>
           <li><a href="reciclaje.html#acopio">Puntos de acopio</a></li>

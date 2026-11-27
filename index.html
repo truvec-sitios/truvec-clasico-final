@@ -17,7 +17,7 @@
   - Aspecto: src/style.css. Movimiento de esta página: src/inicio.js.
 
   Orden del inicio (cada <section> tiene un id):
-    1. Portada: video de la planta       #portada
+    1. Portada: video de Tisaleo        #portada
     2. Nuestro propósito                 #proposito
     3. Productos: tres materiales        #materiales
     4. Láminas en video                  #lamina    (con botón de pausa)
@@ -50,31 +50,23 @@
 <main>
 
 <!-- =========================================================================
-     1. PORTADA: VIDEO DE LA PLANTA (public/video/portada.mp4)
-     Une tres clips, en este orden: Mainedit, polimedio y final1 (los originales
-     están en fuentes/). Va sin sonido y en bucle; en celular se carga
-     portada-movil.mp4, más liviano. Los textos vienen de la portada del sitio b.
+     1. PORTADA: VIDEO DE TISALEO (public/video/portada-tisaleo.mp4, 48 s)
+     Sale de fuentes/tisaleo.qt, sin audio. Va sin sonido y en bucle; en celular se
+     carga portada-tisaleo-movil.mp4, más liviano. Los textos vienen de la portada del
+     sitio b. El video anterior de la planta quedó en fuentes/portada-anterior/.
      ========================================================================= -->
 <section id="portada" class="escena portada-video">
-  <video autoplay muted loop playsinline preload="auto" poster="/video/portada.webp" aria-hidden="true">
-    <source src="/video/portada-movil.mp4" type="video/mp4" media="(max-width: 767px)">
-    <source src="/video/portada.mp4" type="video/mp4">
+  <video autoplay muted loop playsinline preload="auto" poster="/video/portada-tisaleo.webp" aria-hidden="true">
+    <source src="/video/portada-tisaleo-movil.mp4" type="video/mp4" media="(max-width: 767px)">
+    <source src="/video/portada-tisaleo.mp4" type="video/mp4">
   </video>
   <div class="velo"></div>
-  <div class="arco" aria-hidden="true"></div>
   <div class="cap cap-inicio">
-    <p class="sello">PVC · Policarbonato · Polipropileno</p>
+    <!-- Título y leyenda centrados; inicio.js los desvanece a los pocos segundos y
+         deja sólo el video (pedido de Henry, «medio»). Sin sello, arco, botones ni
+         ventajas en la portada («elimina»). -->
     <h1>Techos que<br>duran.</h1>
     <p class="cap-texto">Láminas que no se oxidan, resisten la lluvia y el sol, y se instalan sin complicaciones.</p>
-    <div class="cap-botones">
-      <a href="cotizar.html" class="boton boton-claro">Cotizar un techo <svg class="ico"><use href="#i-flecha"/></svg></a>
-      <a href="productos.html" class="boton boton-vidrio">Ver productos</a>
-    </div>
-    <ul class="ventajas">
-      <li>No se oxida</li>
-      <li>Asesoría por WhatsApp</li>
-      <li>Entrega en sucursal</li>
-    </ul>
   </div>
 </section>
 
