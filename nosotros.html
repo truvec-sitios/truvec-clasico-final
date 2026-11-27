@@ -1,0 +1,94 @@
+<!doctype html>
+<!-- NOSOTROS: video institucional, historia, propósito, valores y club del instalador. Textos de ejemplo. -->
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nosotros · Truvec</title>
+  <meta name="description" content="Quiénes son Truvec e IFT.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body data-pagina="nosotros">
+<div id="cabecera"></div>
+<main>
+<section class="hero " style="--foto: url(/img/obra1.webp)">
+  <div class="hero-texto"><h1>Nosotros</h1><p>Más de veinte años cubriendo casas, garajes y bodegas en todo el país.</p></div>
+</section>
+<div class="migas-fila"><ol class="migas" aria-label="Ruta"><li><a href="index.html">Inicio</a></li><li aria-current="page">Nosotros</li></ol></div>
+
+<!-- VIDEO INSTITUCIONAL (public/video/spot.mp4, 65 s, con sonido; spot-movil.mp4 en celular).
+     src/nosotros.js lo reproduce al verse y lo pausa en cuanto sale de la pantalla.
+     El navegador sólo deja arrancar con sonido si la persona ya tocó la página: si no,
+     arranca en silencio y el botón «Activar sonido» lo enciende. -->
+<section class="seccion seccion-negra seccion-spot" aria-labelledby="spot-titulo">
+  <header class="cabecera-seccion">
+    <div>
+      <p class="sello">Video institucional</p>
+      <h2 class="titulo" id="spot-titulo">Truvec <em>en un minuto</em></h2>
+    </div>
+    <p class="bajada">De la materia prima al techo terminado: la planta, el equipo y las láminas que salen de ella.</p>
+  </header>
+  <figure class="spot">
+    <video class="spot-video" playsinline preload="none" poster="/video/spot.webp" aria-label="Video institucional de Truvec">
+      <source src="/video/spot-movil.mp4" type="video/mp4" media="(max-width: 767px)">
+      <source src="/video/spot.mp4" type="video/mp4">
+    </video>
+    <div class="spot-controles">
+      <button type="button" class="spot-boton spot-sonido" aria-pressed="false">
+        <svg class="ico" aria-hidden="true"><use href="#i-sin-sonido"/></svg><span>Activar sonido</span>
+      </button>
+      <button type="button" class="spot-boton spot-pausa" aria-label="Pausar el video">
+        <svg class="ico" aria-hidden="true"><use href="#i-pausa"/></svg>
+      </button>
+    </div>
+    <div class="spot-avance" aria-hidden="true"><span></span></div>
+  </figure>
+</section>
+
+<section class="seccion proposito">
+  <div class="proposito-texto">
+    <p class="sello">Nuestro propósito</p>
+    <blockquote><p class="encendido">«Cubrimos casas, garajes y bodegas con techos que duran, para que cada familia y cada negocio crezcan bajo un techo seguro.»</p></blockquote>
+    <p class="bajada">Truvec es la marca de techos de IFT. Fabrica y distribuye tejas y láminas de PVC, policarbonato y polipropileno. <span class="pendiente">Texto de ejemplo: falta la historia real.</span></p>
+  </div>
+  <figure class="foto-pestana"><img src="/img/obra4.webp" alt="Obra con techo de Truvec" loading="lazy"></figure>
+</section>
+
+<section class="seccion seccion-gris">
+  <header class="cabecera-seccion"><h2 class="titulo">Nuestra <em>historia</em></h2></header>
+  <ol class="linea-tiempo">
+    <li><b>2004</b><span>Primera planta de teja de PVC.</span></li>
+    <li><b>2012</b><span>Llega el policarbonato para garajes y pérgolas.</span></li>
+    <li><b>2019</b><span>Se suma la teja de polipropileno.</span></li>
+    <li><b>2026</b><span>Sucursales en las cuatro regiones del país.</span></li>
+  </ol>
+  <p class="nota pendiente">Años y hitos de ejemplo.</p>
+</section>
+
+<section class="seccion seccion-gris" style="padding-top:0">
+  <header class="cabecera-seccion"><h2 class="titulo">Lo que nos <em>mueve</em></h2></header>
+  <ul class="valores">
+    <li><svg class="ico"><use href="#i-escudo"/></svg><b>Calidad</b><span>Cada lámina sale revisada de planta.</span></li>
+    <li><svg class="ico"><use href="#i-gente"/></svg><b>Cercanía</b><span>Asesoría en cada sucursal y por WhatsApp.</span></li>
+    <li><svg class="ico"><use href="#i-hoja"/></svg><b>Ambiente</b><span>El PVC usado vuelve a la planta.</span></li>
+    <li><svg class="ico"><use href="#i-casco"/></svg><b>Seguridad</b><span>Instalación segura para el instalador.</span></li>
+  </ul>
+</section>
+
+<section id="instaladores" class="seccion dos-columnas">
+  <div>
+    <p class="sello">Club del instalador</p>
+    <h2 class="titulo">Para quien <em>pone el techo</em></h2>
+    <p>Capacitaciones de instalación, descuentos por volumen y prioridad en el despacho para maestros e instaladores registrados. <span class="pendiente">Programa de ejemplo: condiciones pendientes.</span></p>
+    <a class="boton" href="contacto.html#opinion">Registrarse en el club</a>
+  </div>
+  <figure class="foto-pestana"><img src="/img/mosaico/pvc-alero.webp" alt="Alero con teja de PVC" loading="lazy"></figure>
+</section>
+</main>
+<div id="pie"></div>
+<script type="module" src="/src/nosotros.js"></script>
+</body>
+</html>
