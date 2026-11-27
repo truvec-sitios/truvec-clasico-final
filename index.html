@@ -25,6 +25,7 @@
     6. Mapa de sucursales                #mapa
     7. Últimas noticias                  #noticias
     8. Cotizar (franja que lleva a cotizar.html)
+    9. Comercial con sonido              #comercial (src/videoConSonido.js)
     Después vienen las marcas aliadas y el pie con marca.mp4 (src/comun.js).
   Se quitaron de tejas2: galería, comparador, calculadora (pasó a cotizar.html)
   y preguntas (pasaron a contacto.html), para que el inicio sea más corto.
@@ -278,6 +279,34 @@
     <p>El cotizador calcula el área con traslapes y envía el pedido por WhatsApp o por correo.</p>
   </div>
   <a href="cotizar.html" class="boton boton-claro">Cotizar un techo <svg class="ico"><use href="#i-flecha"/></svg></a>
+</section>
+
+<!-- 9. COMERCIAL (public/video/comercial.mp4, 57 s, con sonido; comercial-movil.mp4 en
+     celular). Se reproduce al llegar y se pausa al salir (src/videoConSonido.js). El
+     título resume lo que dice el comercial: «Truvec, la nueva generación de cubiertas». -->
+<section id="comercial" class="seccion seccion-negra comercial" aria-labelledby="comercial-titulo">
+  <div class="comercial-marco">
+    <figure class="spot">
+      <video class="spot-video" playsinline preload="none" poster="/video/comercial.webp" aria-label="Comercial de Truvec">
+        <source src="/video/comercial-movil.mp4" type="video/mp4" media="(max-width: 767px)">
+        <source src="/video/comercial.mp4" type="video/mp4">
+      </video>
+      <div class="spot-controles">
+        <button type="button" class="spot-boton spot-sonido" aria-pressed="false">
+          <svg class="ico" aria-hidden="true"><use href="#i-sin-sonido"/></svg><span>Activar sonido</span>
+        </button>
+        <button type="button" class="spot-boton spot-pausa" aria-label="Pausar el video">
+          <svg class="ico" aria-hidden="true"><use href="#i-pausa"/></svg>
+        </button>
+      </div>
+      <div class="spot-avance" aria-hidden="true"><span></span></div>
+    </figure>
+  </div>
+  <div class="comercial-texto">
+    <p class="sello">Llegó Truvec</p>
+    <h2 class="titulo" id="comercial-titulo">Nueva generación <em>de cubiertas</em></h2>
+    <p class="bajada">Más resistencia, mayor durabilidad y menos mantenimiento, con precios de lanzamiento.</p>
+  </div>
 </section>
 
 </main>

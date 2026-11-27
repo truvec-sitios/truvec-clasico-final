@@ -70,16 +70,10 @@ const enlaceProducto = (id) => `<a href="producto.html?id=${id}">${PRODUCTOS[id]
 
 // ---------------------------------------------------------------------------
 // 2. CABECERA
-// Franja superior con accesos (como «Socio» en el sitio de referencia), logo y
-// menú. Los menús con ▾ abren un panel: foto recortada en círculo, enlaces y,
+// Logo, menú (con los accesos que antes iban en una franja arriba) y Cotizar. Los menús con ▾ abren un panel: foto recortada en círculo, enlaces y,
 // a la derecha, una tarjeta destacada.
 // ---------------------------------------------------------------------------
 const cabecera = () => `
-<div class="franja">
-  <a class="pastilla" href="contacto.html#oficinas">${icono('i-mano')}Distribuidores</a>
-  <a class="pastilla" href="nosotros.html#instaladores">${icono('i-casco')}Club del instalador</a>
-  <a class="pastilla" href="cotizar.html">${icono('i-factura')}Cotizar</a>
-</div>
 <header class="barra">
   <a href="index.html" class="logo" aria-label="Truvec: ir al inicio"><img src="${LOGO}" alt="Truvec" width="1312" height="811"></a>
   <nav class="menu" id="menu" aria-label="Páginas">
@@ -119,8 +113,12 @@ const cabecera = () => `
       </div>
     </div>
     <a href="noticias.html" data-pagina="noticias">Noticias</a>
+    <!-- Accesos de la antigua franja de arriba (pedido de Henry, «quitar») -->
+    <a href="contacto.html#oficinas">Distribuidores</a>
+    <a href="nosotros.html#instaladores">Club del instalador</a>
     <a href="contacto.html" data-pagina="contacto">Contacto</a>
   </nav>
+  <a href="cotizar.html" class="boton boton-cotizar" data-pagina="cotizar">Cotizar</a>
   <button type="button" class="menu-boton" aria-controls="menu" aria-expanded="false"><span></span><span></span><span></span><span class="oculto">Menú</span></button>
 </header>`;
 
@@ -195,7 +193,7 @@ function abrir(d, si) {
   $('button', d).setAttribute('aria-expanded', si);
 }
 const cerrarTodos = (salvo) => desplegables.forEach((d) => d !== salvo && abrir(d, false));
-const conMouse = matchMedia('(hover: hover) and (min-width: 1001px)');
+const conMouse = matchMedia('(hover: hover) and (min-width: 1281px)');
 // Al salir con el mouse, el panel espera 300 ms antes de cerrarse: si el mouse
 // vuelve al panel (o pasa por un borde) en ese tiempo, sigue abierto.
 const ESPERA_CIERRE = 300;

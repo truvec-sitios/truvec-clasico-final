@@ -3,7 +3,7 @@
    -----------------------------------------------------------------------------
    Mezcla de tejas2 (portada y láminas oscuras, letras Bricolage y Manrope,
    colores por material) con la organización del sitio de referencia: páginas
-   blancas, franja superior de accesos, títulos en mayúsculas, cajas grises,
+   blancas, títulos en mayúsculas, cajas grises,
    bloques terracota y negros, fotos recortadas en círculo y pie negro.
    Orden del archivo:
      1. Variables           7. Inicio: portada y láminas   13. Contacto
@@ -37,7 +37,7 @@
   --ancho: 1240px;
   --radio: 18px;
   --titulos: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
-  --alto-barra: 132px;     /* franja + barra: espacio que dejan arriba */
+  --alto-barra: 88px;      /* barra fija: espacio que deja arriba */
 }
 
 /* 2. BASE Y BOTONES ---------------------------------------------------------- */
@@ -100,21 +100,27 @@ section { scroll-margin-top: calc(var(--alto-barra) + 12px); }
 .avance { position: fixed; z-index: 62; top: 0; left: 0; right: 0; height: 3px; }
 .avance span { display: block; height: 100%; background: linear-gradient(90deg, var(--pp), var(--marca-viva)); transform: scaleX(0); transform-origin: left; }
 
-/* 4. FRANJA Y BARRA ------------------------------------------------------------
+/* 4. BARRA ---------------------------------------------------------------------
    #cabecera queda fija arriba. En el inicio es transparente sobre la portada
    y se vuelve negra al bajar (html.bajado, comun.js); en las demás páginas
    siempre es negra. */
 #cabecera { position: fixed; z-index: 60; top: 0; left: 0; right: 0; }
-.franja { display: flex; justify-content: flex-end; gap: 12px; padding: 6px var(--gutter); background: var(--marca); }
-.pastilla { display: inline-flex; align-items: center; gap: 8px; padding: 5px 18px; border: 1.5px solid #fff; border-radius: 999px; color: #fff; text-decoration: none; font-size: 15px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; transition: background .2s, color .2s; }
-.pastilla:hover { background: #fff; color: var(--marca); }
 .barra { position: relative; display: flex; align-items: center; gap: 24px; padding: 14px var(--gutter); background: var(--negro); transition: background .3s; }
 .inicio .barra { background: linear-gradient(rgba(0, 0, 0, .55), transparent); }
 .bajado .inicio .barra, .menu-abierto .inicio .barra { background: var(--negro); }
 .menu { display: flex; align-items: center; gap: 4px; margin-left: auto; }
 .menu > a, .desplegable > button {
-  display: inline-flex; align-items: center; gap: 6px; padding: 12px 14px; border: 0; border-radius: 10px; background: none; cursor: pointer;
-  font: 600 17px/1 "Manrope", sans-serif; letter-spacing: .05em; text-transform: uppercase; color: #fff; text-decoration: none; transition: background .2s;
+  display: inline-flex; align-items: center; gap: 6px; padding: 12px 10px; border: 0; border-radius: 10px; background: none; cursor: pointer;
+  font: 600 14px/1 "Manrope", sans-serif; letter-spacing: .04em; text-transform: uppercase; color: #fff; text-decoration: none; white-space: nowrap; transition: background .2s;
+}
+/* Cotizar: botón terracota al final de la barra (antes iba en la franja de arriba) */
+.barra .boton-cotizar { flex: none; padding: 13px 22px; font-size: 15px; letter-spacing: .04em; text-transform: uppercase; }
+.logo { flex: none; }
+@media (min-width: 1281px) and (max-width: 1500px) {
+  .barra { gap: 14px; padding-inline: 28px; }
+  .menu { gap: 0; }
+  .menu > a, .desplegable > button { padding-inline: 8px; font-size: 13px; letter-spacing: .03em; }
+  .barra .boton-cotizar { padding-inline: 18px; font-size: 14px; }
 }
 .menu > a:hover, .desplegable > button:hover, .desplegable.abierto > button { background: rgba(255, 255, 255, .12); }
 .menu .actual { box-shadow: inset 0 -3px 0 var(--marca-viva); }
@@ -275,6 +281,28 @@ section { scroll-margin-top: calc(var(--alto-barra) + 12px); }
   .spot-controles { left: 10px; bottom: 14px; gap: 8px; }
   .spot-boton { height: 42px; padding: 0 14px; font-size: 14px; }
   .spot-pausa { width: 42px; padding: 0; }
+}
+/* Comercial del inicio: video grande a la izquierda y título a la derecha; en celular
+   y tablet el título va arriba y el video debajo, a todo el ancho. */
+.comercial { display: grid; grid-template-columns: minmax(0, 7fr) minmax(240px, 3fr); align-items: center; gap: clamp(32px, 4vw, 72px);
+  padding-inline: max(var(--gutter), calc((100% - 1400px) / 2)); position: relative; isolation: isolate; }
+.comercial-marco { position: relative; }
+.comercial .spot { max-width: none; margin: 0; }
+.comercial-texto .titulo { font-size: clamp(34px, 3.6vw, 56px); }
+.comercial-texto .bajada { margin-top: 18px; }
+@media (max-width: 900px) {
+  .comercial { grid-template-columns: 1fr; gap: 26px; }
+  .comercial-texto { order: -1; }
+}
+/* Marco del comercial (clásico): borde terracota degradado y, detrás, un segundo marco
+   de línea corrido hacia abajo y a la derecha, como una lámina apoyada sobre otra. */
+.comercial-marco { padding: 10px; border-radius: calc(var(--radio) + 10px); background: linear-gradient(135deg, var(--marca-viva), var(--marca) 45%, #7a2a12); box-shadow: 0 40px 90px -40px rgba(0, 0, 0, .95); }
+.comercial-marco::before { content: ""; position: absolute; z-index: -1; inset: 26px -18px -18px 26px; border: 2px solid var(--marca-viva); border-radius: calc(var(--radio) + 10px); opacity: .7; }
+.comercial .spot { border-radius: var(--radio); box-shadow: none; }
+.comercial .bajada { color: var(--suave-claro); }
+@media (max-width: 640px) {
+  .comercial-marco { padding: 6px; }
+  .comercial-marco::before { inset: 16px -8px -10px 16px; }
 }
 @media (min-width: 1101px) and (max-height: 860px) {
   .lamina-texto .titulo { font-size: clamp(34px, 3.4vw, 52px); }
@@ -574,10 +602,11 @@ button.mapa-ruta-paso { cursor: pointer; text-decoration: underline; text-underl
   .linea-tiempo { border-top: 0; gap: 20px; }
   .linea-tiempo li { border-top: 3px solid var(--marca); }
 }
-/* Hasta 1000 px: menú en el botón de tres rayas, a pantalla completa; los
-   desplegables se abren dentro del menú, uno debajo del otro. */
-@media (max-width: 1000px) {
-  :root { --alto-barra: 112px; }
+/* Hasta 1280 px: el menú lleva nueve opciones (con los accesos de la antigua franja)
+   y no cabe junto al logo, así que pasa al botón de tres rayas, a pantalla completa;
+   los desplegables se abren dentro del menú, uno debajo del otro. Cotizar queda a la
+   vista junto al logo. */
+@media (max-width: 1280px) {
   .menu-boton { display: grid; gap: 5px; place-content: center; width: 48px; height: 48px; margin-left: auto; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .14); cursor: pointer; }
   .menu-boton > span:not(.oculto) { width: 20px; height: 2px; background: #fff; transition: transform .25s, opacity .25s; }
   .abierta .menu-boton > span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
@@ -593,6 +622,10 @@ button.mapa-ruta-paso { cursor: pointer; text-decoration: underline; text-underl
   .panel-lista { border: 0; padding: 0; }
   .panel-lista a { padding: 10px 0; color: #d6dadd; }
   .panel-todos { color: var(--marca-viva); }
+  .barra .boton-cotizar { margin-left: auto; }
+  .barra .boton-cotizar + .menu-boton { margin-left: 0; }
+}
+@media (max-width: 1000px) {
   .proposito, .dos-columnas, .contacto-rejilla, .opinion, .ficha { grid-template-columns: 1fr; }
   .proposito-texto { justify-self: start; }
   .foto-pestana { justify-self: center; }
@@ -608,11 +641,8 @@ button.mapa-ruta-paso { cursor: pointer; text-decoration: underline; text-underl
 
 /* 16. CELULAR ------------------------------------------------------------------ */
 @media (max-width: 640px) {
-  :root { --alto-barra: 104px; }
+  :root { --alto-barra: 68px; }
   body { font-size: 17px; }
-  .franja { justify-content: center; gap: 6px; padding: 6px 10px; }
-  .pastilla { padding: 3px 9px; font-size: 11px; gap: 5px; }
-  .pastilla .ico { display: none; }
   .barra { padding-block: 10px; }
   .logo img { height: 46px; }
   .logo-pie img { height: 96px; }

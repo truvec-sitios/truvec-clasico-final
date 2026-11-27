@@ -13,6 +13,7 @@
 
 import { $, $$ } from './comun.js';
 import { WHATSAPP } from './datos.js';
+import { videoConSonido } from './videoConSonido.js';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -151,3 +152,9 @@ const verMapa = new IntersectionObserver(([e]) => {
 verMapa.observe(seccionMapa);
 
 ScrollTrigger.refresh();
+
+// ---------------------------------------------------------------------------
+// COMERCIAL (public/video/comercial.mp4): se reproduce al llegar a la sección y se
+// pausa al salir; el reproductor es el mismo del video de Nosotros.
+// ---------------------------------------------------------------------------
+videoConSonido($('.comercial .spot'));
