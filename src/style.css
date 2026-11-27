@@ -624,7 +624,9 @@ button.mapa-ruta-paso { cursor: pointer; text-decoration: underline; text-underl
   .cap-der .cap-texto { margin-left: 0; }
   /* Portada en celular: sólo el título y la leyenda, justificados; sin el sello de
      materiales. Los botones y las ventajas pasan a .portada-acciones, bajo el video. */
-  .portada-video { min-height: 88svh; padding-bottom: 9vh; }
+  /* la portada ocupa toda la pantalla: la franja de botones queda debajo y el botón
+     flotante de WhatsApp no la tapa al abrir la página */
+  .portada-video { min-height: 100svh; padding-bottom: 9vh; }
   .portada-video .sello, .portada-video .cap-botones, .portada-video .ventajas { display: none; }
   .portada-video .cap-inicio h1 { font-size: 15.4vw; text-align: justify; text-align-last: justify; }
   .portada-video .cap-texto { max-width: none; text-align: justify; hyphens: none; }
