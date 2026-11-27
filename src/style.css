@@ -218,6 +218,8 @@ section { scroll-margin-top: calc(var(--alto-barra) + 12px); }
 .portada-video { display: flex; align-items: flex-end; height: auto; min-height: 100vh; min-height: 100svh; padding: calc(var(--alto-barra) + 56px) var(--gutter) 10vh; }
 .portada-video .cap { position: relative; left: auto; right: auto; bottom: auto; }
 .portada-video .cap-inicio h1 { font-size: clamp(52px, min(10vw, 15vh), 168px); }
+/* La Q de Bricolage lleva la cola debajo; se usa la de Inter, que cruza el círculo. */
+.letra-q { font-family: "Inter", var(--titulos); font-weight: 900; }
 /* Título y leyenda en el centro al abrir la página; después se desvanecen (con un
    leve desenfoque) junto con el velo oscuro y queda sólo el video. */
 .portada-video { align-items: center; justify-content: center; padding-bottom: 6vh; }
@@ -676,7 +678,7 @@ button.mapa-ruta-paso { cursor: pointer; text-decoration: underline; text-underl
   /* la portada ocupa toda la pantalla: la franja de botones queda debajo y el botón
      flotante de WhatsApp no la tapa al abrir la página */
   .portada-video { min-height: 100svh; padding-bottom: 9vh; }
-  .portada-video .cap-inicio h1 { font-size: 15.4vw; }
+  .portada-video .cap-inicio h1 { font-size: 14.4vw; }
   .portada-acciones { display: grid; gap: 18px; padding: 26px var(--gutter) 30px; background: var(--negro); color: #fff; }
   .portada-acciones .cap-botones { display: grid; gap: 10px; margin: 0; }
   .portada-acciones .boton { justify-content: center; padding-inline: 10px; }
