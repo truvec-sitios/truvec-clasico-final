@@ -224,7 +224,11 @@ section { scroll-margin-top: calc(var(--alto-barra) + 12px); }
    leve desenfoque) junto con el velo oscuro y queda sólo el video. */
 .portada-video { align-items: center; justify-content: center; padding-bottom: 6vh; }
 .portada-video .cap-inicio { max-width: 1100px; margin-inline: auto; text-align: center; }
-.portada-video .cap-texto { max-width: 720px; margin-inline: auto; }
+/* Leyenda en el naranja vivo de la marca, más gruesa y con una sombra oscura que la
+   separa del video (pedidos de Henry, «leyenda»: antes se probaron el amarillo #f4d012
+   del video y el terracota --marca, que se veía pálido). */
+.portada-video .cap-texto { max-width: 720px; margin-inline: auto; color: var(--marca-viva); font-weight: 800;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .9), 0 2px 14px rgba(0, 0, 0, .75); }
 .portada-video .cap, .portada-video .velo { transition: opacity 1.6s ease, filter 1.6s ease, transform 1.6s ease; }
 .portada-video.sin-titulo .cap { opacity: 0; filter: blur(14px); transform: scale(1.04); pointer-events: none; }
 .portada-video.sin-titulo .velo { opacity: 0; }
