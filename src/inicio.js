@@ -14,6 +14,7 @@
 import { $, $$ } from './comun.js';
 import { WHATSAPP } from './datos.js';
 import { videoConSonido } from './videoConSonido.js';
+import { reproducir } from './reproducir.js';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -23,12 +24,11 @@ const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // ---------------------------------------------------------------------------
 // 1. PORTADA — el video corre solo, sin sonido y en bucle. Se pausa cuando la
-// portada sale de la pantalla, para no gastar batería. Con «movimiento
-// reducido» queda quieto en el primer cuadro (el poster).
+// portada sale de la pantalla, para no gastar batería. También corre con
+// «movimiento reducido» (pedido de Henry, 2026-11-30); ahí sólo el título queda fijo.
 // ---------------------------------------------------------------------------
 const videoPortada = $('#portada video');
-if (quieto) videoPortada.removeAttribute('autoplay');
-else new IntersectionObserver(([e]) => (e.isIntersecting ? videoPortada.play().catch(() => {}) : videoPortada.pause())).observe(videoPortada);
+new IntersectionObserver(([e]) => (e.isIntersecting ? reproducir(videoPortada) : videoPortada.pause())).observe(videoPortada);
 
 // Título y leyenda (pedido de Henry, «medio»): se ven en el centro al abrir la
 // página y, SEGUNDOS_TITULO después de que arranca el video, se desvanecen y queda
@@ -65,7 +65,7 @@ if (!quieto) {
 // material y el color que aparecen (data-desde y data-hasta, en segundos).
 // Tocar un material o un color lleva el video a ese segundo. El botón de la
 // esquina pausa o reanuda; si alguien lo pausa, al volver a la sección no
-// arranca solo. Con «movimiento reducido» empieza en pausa.
+// arranca solo. También arranca solo con «movimiento reducido».
 // ---------------------------------------------------------------------------
 const seccionLamina = $('#lamina');
 const videoLamina = seccionLamina.querySelector('video');
@@ -98,7 +98,7 @@ videoLamina.addEventListener('pause', () => cancelAnimationFrame(cuadro));
 videoLamina.addEventListener('seeked', sincronizarLamina);
 videoLamina.addEventListener('loadedmetadata', sincronizarLamina);
 
-let pausadoAMano = quieto;
+let pausadoAMano = false;
 function mostrarBoton() {
   const enPausa = videoLamina.paused;
   botonVideo.setAttribute('aria-pressed', enPausa);
@@ -107,12 +107,12 @@ function mostrarBoton() {
 videoLamina.addEventListener('play', mostrarBoton);
 videoLamina.addEventListener('pause', mostrarBoton);
 botonVideo.addEventListener('click', () => {
-  if (videoLamina.paused) { pausadoAMano = false; videoLamina.play().catch(() => {}); }
+  if (videoLamina.paused) { pausadoAMano = false; reproducir(videoLamina); }
   else { pausadoAMano = true; videoLamina.pause(); }
 });
 new IntersectionObserver(([e]) => {
   if (!e.isIntersecting) videoLamina.pause();
-  else if (!pausadoAMano) videoLamina.play().catch(() => {});
+  else if (!pausadoAMano) reproducir(videoLamina);
 }, { threshold: 0.35 }).observe(videoLamina);
 
 function irA(segundo) {

@@ -10,6 +10,7 @@
 // Para cambiar un enlace del menú: sección 2. Para el pie: sección 3.
 // =============================================================================
 import { CATEGORIAS, PRODUCTOS, WHATSAPP, ruta } from './datos.js';
+import { reproducir } from './reproducir.js';
 
 const $ = (s, raiz = document) => raiz.querySelector(s);
 const $$ = (s, raiz = document) => [...raiz.querySelectorAll(s)];
@@ -147,7 +148,7 @@ const aliadas = () => `
 const pie = () => `${CON_ALIADAS.includes(document.body.dataset.pagina) ? aliadas() : ''}
 <footer class="pie">
   <!-- Fondo del pie: animación de la marca (public/video/marca.mp4), sin sonido y en
-       bucle. Con «movimiento reducido» queda quieta en su último cuadro (marca.webp). -->
+       bucle, también con «movimiento reducido». -->
   <video class="pie-video" src="${ruta('video/marca.mp4')}" poster="${ruta('video/marca.webp')}" autoplay muted loop playsinline aria-hidden="true"></video>
   <nav class="pie-menu" aria-label="Menú del pie">
     ${grupoPie('Empresa', 'i-factura', [['Nosotros', 'nosotros.html'], ['Obras emblemáticas', 'obras.html'], ['Noticias', 'noticias.html'], ['Trabajar en Truvec', 'contacto.html#trabaja']])}
@@ -180,7 +181,8 @@ const pie = () => `${CON_ALIADAS.includes(document.body.dataset.pagina) ? aliada
 document.body.insertAdjacentHTML('afterbegin', ICONOS);
 $('#cabecera').innerHTML = cabecera();
 $('#pie').innerHTML = pie();
-if (matchMedia('(prefers-reduced-motion: reduce)').matches) $('.pie-video').removeAttribute('autoplay');
+// El video del pie se mueve siempre, también con «movimiento reducido» (reproducir.js).
+reproducir($('.pie-video'), false);
 
 // Página actual: marca su enlace del menú (data-pagina del <body>).
 const actual = document.body.dataset.pagina;
